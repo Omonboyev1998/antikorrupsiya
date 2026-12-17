@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: halol-shahar
+    runtime: static
+    buildCommand: echo "build kerak emas"
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: sameorigin
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
