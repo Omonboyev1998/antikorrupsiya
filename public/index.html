@@ -34,7 +34,7 @@ nav a[aria-current]{background:#fff;color:#8a1136;font-weight:700}
 </style>
 <header class="top"><div class="w"><a class="logo" href="#bosh">Choychaqa</a>
 <button id="burger" aria-expanded="false" aria-controls="drawer" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Menyu</span></button>
-<div id="shade"></div><div id="drawer" role="dialog" aria-modal="true" aria-label="Menyu"><button id="mx">Yopish</button>
+<div id="shade"></div><div id="drawer"><button id="mx">Yopish</button>
 <div id="langs" role="group" aria-label="Til"><button data-l="uz" aria-pressed="true" lang="uz">O‘zbekcha</button><button data-l="cy" aria-pressed="false" lang="uz-Cyrl">Ўзбекча</button><button data-l="ru" aria-pressed="false" lang="ru">Русский</button></div>
 <nav id="menu" aria-label="Bo‘limlar"><a href="#vaziyatlar">Vaziyatlar</a><a href="#hikoya">Hikoya</a><a href="#ishlar">Ish tahlili</a><a href="#ikki">Ikki tomon</a><a href="#shkala">Shkala</a><a href="#qonunlar">Qonunlar</a><a href="#darslar">Darslar</a><a href="#saralash">Saralash</a><a href="#yordam">Nima qilaman?</a><a href="#test">Test</a><a href="#muallif">Muallif</a></nav></div></div></header>
 
@@ -191,15 +191,19 @@ input{font:16px "Golos Text",sans-serif;min-height:46px;padding:10px 12px;border
 <footer><div class="w"><p class="author"><a href="#muallif">Muallif: Omonova Durdonaxon</a></p><p>O‘quv loyihasi (MVP). Huquqiy ma’lumot 2026-yil dekabrda ochiq manbalardan olingan, yuridik maslahat o‘rnini bosmaydi. Vaziyatlar va ismlar o‘ylab topilgan.</p><p>Manbalar: <a href="https://lex.uz/docs/-3088008">“Korrupsiyaga qarshi kurashish to‘g‘risida”gi qonun</a>, <a href="https://lex.uz/docs/-111453">Jinoyat kodeksi</a>, <a href="https://lex.uz/uz/docs/-6952742">“Manfaatlar to‘qnashuvi to‘g‘risida”gi qonun</a>, <a href="https://lex.uz/acts/-1449106">Oliy sud Plenumi qarori</a>, <a href="https://www.lex.uz/uz/docs/-8282286">O‘RQ-1155 (2026)</a></p><p>Natijangiz faqat shu brauzerda saqlanadi.</p><button id="reset">Natijalarni o‘chirish</button></div></footer>
 <style>
 #mini{display:none}button{-webkit-tap-highlight-color:transparent}button,a,.opt{touch-action:manipulation}html{-webkit-text-size-adjust:100%}
+#burger,#mx,#shade{display:none}#drawer{display:contents}.top #langs{order:1}.top nav{order:2}
+@media(min-width:761px){.top nav{flex-wrap:wrap}}
+@media(max-width:760px){
 #burger{display:inline-flex;gap:10px;background:none;color:#fff;border-color:#fff8;padding:8px 14px;min-height:44px}
 #burger i{width:18px;height:12px;border-block:2px solid;position:relative}#burger i::after{content:"";position:absolute;inset:3px 0 auto;border-top:2px solid}
 .top{position:sticky;top:0;z-index:5}.top .w{padding-block:6px}
 #drawer{position:fixed;inset:0 0 0 auto;width:min(340px,86vw);background:var(--cover);color:#fff;z-index:7;padding:10px 18px 24px;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;display:flex;flex-direction:column;gap:14px}
-#shade{position:fixed;inset:0;background:#24070fa6;z-index:6;opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}
+#shade{display:block;position:fixed;inset:0;background:#24070fa6;z-index:6;opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}
 .open #drawer{transform:none;visibility:visible;transition-delay:0s;box-shadow:-18px 0 40px #0007}.open #shade{opacity:1;visibility:visible;transition-delay:0s}
-#mx{align-self:flex-end;background:none;color:#fff;border-color:#fff8;min-height:44px;padding:8px 14px}
+#mx{display:inline-flex;align-self:flex-end;background:none;color:#fff;border-color:#fff8;min-height:44px;padding:8px 14px}
 .top nav{width:auto;margin:0;display:flex;flex-direction:column;overflow:visible;gap:0}.top nav a{font-size:18px;min-height:48px;display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid #fff3;border-radius:0}.top nav a:hover{background:#fff2}.top nav a[aria-current]{border-radius:6px;background:#fff}
-#langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#langs button{border-color:#fff5;font-size:15px;padding:8px 4px}#langs button[aria-pressed=true]{background:#ffe14a;color:#24070f;text-decoration:none;border-color:#ffe14a}
+.top #langs,.top nav{order:0}#langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#langs button{border-color:#fff5;font-size:15px;padding:8px 4px}#langs button[aria-pressed=true]{background:#ffe14a;color:#24070f;text-decoration:none;border-color:#ffe14a}
+}
 :focus-visible{scroll-margin-top:70px}
 @media(max-width:760px){
 body{font-size:16px}h1,h2,h3{overflow-wrap:break-word}h1{font-size:clamp(38px,11.5vw,56px)}h2{font-size:clamp(30px,9vw,42px)}.au h1{font-size:clamp(40px,13vw,72px)}
@@ -578,9 +582,9 @@ let arm=0;$('reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='Tasdiqlash
 arm=0;S=blank();cur=0;$('ism').value='';save();e.target.textContent='Natijalarni o‘chirish';all()};
 const all=()=>{cs=-1;caseView();scale();trail=[];nd='a';hik();duoV();tur();cal();book();sim();les();sort();test()};
 const strip=()=>['secs','dtabs','tabs','hq'].forEach(i=>{const b=$(i),c=b.querySelector('[aria-current],[aria-pressed=true]');if(c&&b.scrollWidth>b.clientWidth)b.scrollLeft=c.offsetLeft-b.offsetLeft-16});
-const top_=document.querySelector('.top'),dr=$('drawer');dr.inert=true;
-const menu=(o,f)=>{if(o===top_.classList.contains('open'))return;top_.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o);dr.style.transform='';dr.inert=!o;document.querySelectorAll('main,footer').forEach(x=>x.inert=o);document.documentElement.style.overflow=o?'hidden':'';if(o)$('mx').focus({preventScroll:true});else if(f)$('burger').focus({preventScroll:true})};
-$('burger').onclick=()=>menu(true);$('mx').onclick=$('shade').onclick=()=>menu(false,true);
+const top_=document.querySelector('.top'),dr=$('drawer'),mq=matchMedia('(max-width:760px)');const fit=()=>{menu(false);dr.inert=mq.matches;for(const[k,v]of[['role','dialog'],['aria-modal','true'],['aria-label',$('burger').textContent.trim()]])mq.matches?dr.setAttribute(k,v):dr.removeAttribute(k)};
+const menu=(o,f)=>{if(o===top_.classList.contains('open'))return;top_.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o);dr.style.transform='';dr.inert=!o&&mq.matches;document.querySelectorAll('main,footer').forEach(x=>x.inert=o);document.documentElement.style.overflow=o?'hidden':'';if(o)$('mx').focus({preventScroll:true});else if(f)$('burger').focus({preventScroll:true})};
+fit();mq.addEventListener('change',fit);$('burger').onclick=()=>menu(true);$('mx').onclick=$('shade').onclick=()=>menu(false,true);
 document.addEventListener('click',e=>{if(e.target.closest('#menu a,#langs button'))menu(false,true);if(e.target.closest('#secs,#dtabs,#tabs,#hq'))strip()});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false,true)});
 {let x0,y0,dx;dr.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0},{passive:true});dr.addEventListener('touchmove',e=>{const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;if(x>10&&x>Math.abs(y)){dx=x;dr.style.transform=`translateX(${x}px)`}},{passive:true});dr.addEventListener('touchend',()=>{if(dx>70)menu(false,true);else dr.style.transform=''})}
