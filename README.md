@@ -1,6 +1,7 @@
-# Halol shahar
+# Choychaqa: kichik puldan katta jinoyatgacha
 
-Korrupsiyaga qarshi interaktiv o‘quv sayti (MVP). Statik sayt: server, ma’lumotlar bazasi va build kerak emas.
+Korrupsiyaga qarshi interaktiv o‘quv sayti (MVP).
+Muallif: Omonova Durdonaxon, Andijon davlat chet tillari instituti talabasi. Statik sayt: server, ma’lumotlar bazasi va build kerak emas.
 
 ## Render’ga joylash
 
